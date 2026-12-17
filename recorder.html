@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab Tape</title>
+  <link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <div class="deck">
+    <header>
+      <h1>Tab Tape</h1><i class="stripes"></i>
+      <button id="detach" title="Open in a separate window">Pop out ↗</button>
+    </header>
+    <p id="source"></p>
+    <div class="readout">
+      <strong id="clock">00:00:00</strong>
+      <div class="meter"><span id="state">Setup</span><span id="size">0 MB</span></div>
+    </div>
+    <div id="destination">
+      <button id="folder"><svg width="17" height="15" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 14V2Q1 1 2 1H7L9 3H17Q18 3 18 4V6M1 14L4 6H19L16 14Z"/></svg><span id="folderName">Choose save folder</span></button>
+      <button id="access" hidden>Allow access</button>
+    </div>
+    <div class="row actions">
+      <button id="start" class="red" disabled>Record</button>
+      <button id="pause" hidden>Pause</button>
+      <button id="marker" hidden>Mark</button>
+      <button id="stop" class="red" hidden>Stop &amp; save</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+  <section id="marks" hidden>
+    <div class="row"><b id="count"></b><button id="copy">Copy timestamps</button></div>
+    <ol id="list"></ol>
+  </section>
+  <fieldset id="settings">
+    <div class="grid">
+      <label>Capture<select id="mode">
+        <option value="both">Video + tab audio</option><option value="video">Video only</option><option value="audio">Audio only</option>
+      </select></label>
+      <label id="profileLabel">Quality<select id="profile">
+        <option value="eco">Eco · 720p</option><option value="balanced" selected>Balanced · 1080p</option>
+        <option value="high">High · 1440p</option><option value="ultra">Ultra · 4K</option><option value="custom">Custom</option>
+      </select></label>
+      <label id="audioOnly" hidden>Audio quality<select id="audioRate"></select></label>
+    </div>
+    <div class="spec"><p id="estimate"></p>
+    <label class="check" title="Include microphone"><input type="checkbox" id="mic" aria-label="Include microphone">Mic</label></div>
+    <details id="encoding">
+      <summary><svg viewBox="0 0 20 20"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>Format &amp; quality<span id="formatTag"></span></summary>
+      <div class="grid">
+        <label>Format<select id="format"></select></label>
+        <label id="codecLabel">Video codec<select id="codec"><option value="auto">Automatic</option><option>VP8</option><option>VP9</option></select></label>
+        <label class="video">Resolution cap<select id="height"></select></label>
+        <label class="video">Frame rate cap<select id="fps"></select></label>
+        <label class="video">Video bitrate (Mbps)<input id="rate" type="number" min="0.25" max="100" step="0.25"></label>
+        <label id="soundLabel">Audio bitrate<select id="sound"></select></label>
+      </div>
+      <p>Chrome may capture at a lower resolution or frame rate. Higher settings use more resources.</p>
+    </details>
+    <details>
+      <summary><svg viewBox="0 0 20 20"><circle cx="10" cy="11" r="7"/><path d="M10 7v4l3 2M8 1h4M10 1v3"/></svg>Countdown &amp; auto-stop<span id="timerTag"></span></summary>
+      <div class="grid">
+        <label>Start delay<select id="delay"></select></label>
+        <label>Stop after (min)<input id="minutes" type="number" min="0" step="0.1" placeholder="Unlimited"></label>
+        <label>File limit (MB)<input id="limit" type="number" min="0" step="1" placeholder="Unlimited"></label>
+      </div>
+      <p>Blank or zero means unlimited. Pauses don’t count. Limits can run over by a recording chunk or more if Chrome slows timers.</p>
+    </details>
+    <details>
+      <summary><svg viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6m-6 4h4"/></svg>File name &amp; preferences</summary>
+      <label>File name pattern<input id="pattern" maxlength="120" value="{title} {date} {time}"></label>
+      <p>Use {title}, {date} and {time}. Matching names get a number so previous takes are kept.</p>
+      <button id="forget">Forget folder</button> <button id="reset">Restore defaults</button>
+    </details>
+  </fieldset>
+  <div id="audio">
+    <h2>Audio mixer</h2>
+    <label class="level" id="monitorLabel" title="Local playback only">Monitor<input type="range" id="monitor" value="100"><output for="monitor"></output></label>
+    <label class="level" id="tabLabel" title="Tab volume in the recording">Tab audio<input type="range" id="tabGain" value="100" max="150"><output for="tabGain"></output></label>
+    <label class="level" id="micLabel" title="Microphone volume in the recording" hidden>Mic audio<input type="range" id="micGain" value="100" max="150"><output for="micGain"></output></label>
+  </div>
+  <footer><span><kbd>Space</kbd> Pause</span><span><kbd>M</kbd> Mark</span><span><kbd>S</kbd> Save</span></footer>
+  <script type="module" src="recorder.js"></script>
+</body>
+</html>

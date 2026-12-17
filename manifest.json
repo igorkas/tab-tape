@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Tape",
+  "description": "Record a tab to a local video or audio file with optional narration, pause, markers and automatic stop limits.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "offscreen"
+  ],
+  "action": {
+    "default_title": "Open Tab Tape",
+    "default_popup": "recorder.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      }
+    },
+    "pause": {
+      "description": "Pause or resume the active recording"
+    },
+    "marker": {
+      "description": "Mark a moment in the active recording"
+    },
+    "stop": {
+      "description": "Stop and save the active recording"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
