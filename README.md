@@ -1,59 +1,63 @@
 # Tab Tape
 
-**A lightweight, VHS-inspired recorder for Chrome tabs.** Capture a walkthrough with your own narration, save a live session, or grab just the audio. Pick a folder once, then press **Record** when the moment arrives. Tab Tape writes straight to disk and keeps recording even after you close the controls.
+Tab Tape records a single Chrome tab and saves it to a folder on your computer. You pick the folder ahead of time, so when you hit **Record**, you won’t have a Save dialog in the way.
 
-[**Download Tab Tape v1.0.0 for Chrome**](https://github.com/igorkas/tab-tape/releases/download/v1.0.0/tab-tape-v1.0.0.zip) · [Installation](#install) · [Release notes](https://github.com/igorkas/tab-tape/releases/tag/v1.0.0)
+[Download Tab Tape v1.0.0](https://github.com/igorkas/tab-tape/releases/download/v1.0.0/tab-tape-v1.0.0.zip) · [Release notes](https://github.com/igorkas/tab-tape/releases/tag/v1.0.0)
 
 <p align="center">
-  <img src="docs/tab-tape.png" width="440" alt="Tab Tape’s pop-out recorder with a mint time counter, save folder, red Record key, quality presets and audio mixer">
+  <img src="docs/tab-tape.png" width="440" alt="Tab Tape’s pop-out recorder with the save folder, recording settings and audio mixer">
 </p>
-
-## Features
-
-- **Capture one tab.** Record video with tab sound, silent video, or audio only. Add your microphone to narrate a demo.
-- **Mix as you go.** Adjust tab and microphone levels in the recording. Turn down the monitor to listen quietly without changing the saved audio.
-- **Choose your quality.** Start with Eco at 720p or go up to 4K. Fine-tune frame rate, codec and bitrate, and see an estimated file size per minute. WebM is the default. MP4 and M4A appear where supported.
-- **Keep the controls handy.** Use the toolbar popup or pop it out into a separate window. A badge shows recording and pause status while the controls are closed.
-- **Mark the good parts.** Pause, resume and drop timestamp markers as you record. Copy the timestamps into your edit notes before the next take.
-- **Set a countdown or a stopping point.** Start after a delay or stop automatically at a duration or approximate file size.
-- **Organize repeat takes.** Build filenames from the tab title, date and time. If a name already exists, Tab Tape adds a number.
 
 ## Install
 
-1. [Download the extension ZIP](https://github.com/igorkas/tab-tape/releases/download/v1.0.0/tab-tape-v1.0.0.zip) and extract it to a folder you plan to keep.
-2. In Chrome 116 or newer, open `chrome://extensions` and enable **Developer mode**.
-3. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
+You’ll need Chrome 116 or newer.
+
+1. Unzip the [download](https://github.com/igorkas/tab-tape/releases/download/v1.0.0/tab-tape-v1.0.0.zip) somewhere you’ll keep it. Chrome runs the extension from that folder.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder containing `manifest.json`.
 4. Pin Tab Tape from Chrome’s Extensions menu.
 
-## Your first recording
+## Recording a tab
 
-1. Open the tab you want to capture and click the Tab Tape icon.
-2. Select **Choose save folder** and grant write access to a dedicated folder. If you want narration, turn on **Mic** and allow microphone access.
-3. When the counter says **Ready**, press **Record**. Unless you set a countdown, recording starts without another file prompt.
-4. Click **Stop & save** and wait for confirmation before quitting Chrome or reloading the extension.
+Open the tab you want to record, click the Tab Tape icon, then click **Choose save folder**. Give Tab Tape write access to a folder for your recordings. If you want to talk over the recording, turn on **Mic** and allow microphone access.
 
-You can reopen the controls from any tab. To change destinations, click the folder name. **File name & preferences → Forget folder** clears the saved reference and leaves your recordings in place.
+Once the display says **Ready**, press **Record**. You can close the popup or switch tabs. Tab Tape keeps recording the original tab. Click the icon again to get the controls back, or use **Pop out** to keep them in a separate window.
 
-### Shortcuts
+Click **Stop & save** when you’re done. Wait for the save confirmation before quitting Chrome or reloading the extension.
 
-| Key | Action |
+## Features
+
+- Record video with or without sound, or save just the audio.
+- Adjust the tab and microphone levels separately. **Monitor** controls what you hear. You can turn it all the way down and still record the tab at full volume.
+- Pick a preset from 720p to 4K, or set the frame rate, bitrate and codec yourself. The recorder estimates how much disk space a minute will take.
+- Save as WebM by default, or choose MP4 or M4A if your browser supports it.
+- Set a countdown or stop automatically after a given time or file size. Both stop limits are approximate.
+- Pause and resume during a take. Press **Mark** to note a timestamp, then copy the list before starting another recording.
+- Customize filenames with `{title}`, `{date}` and `{time}`. If `Demo.webm` already exists, the next take becomes `Demo (1).webm`.
+
+For slides or a code walkthrough, **Eco** caps video at 720p and 15 fps. Keep the source window visible for reliable video. Chrome restricts capture on some internal pages and protected content.
+
+## Shortcuts
+
+Open Tab Tape with `Alt + Shift + R` (`Option + Shift + R` on Mac).
+
+| In the recorder | Action |
 | --- | --- |
-| `Alt + Shift + R` | Open Tab Tape (Option + Shift + R on Mac) |
 | `Space` | Pause or resume |
 | `M` | Add a timestamp |
 | `S` | Stop and save |
 
-The single-key shortcuts work inside the recorder when focus is outside form controls. Assign browser-wide shortcuts at `chrome://extensions/shortcuts`.
+These keys work when the recorder has focus and you’re outside the form controls. To use shortcuts while you’re on the tab you’re recording, assign them at `chrome://extensions/shortcuts`.
 
-## Privacy and performance
+## What stays on disk
 
-Recordings stay on your computer. Tab Tape uses Chrome’s built-in recording APIs, writes media in chunks and does no background polling while idle. It has no analytics, network service or runtime dependencies. Preferences, the folder reference and the latest recording summary with markers are stored locally.
+Tab Tape writes the recording to disk in chunks as it runs. It doesn’t upload anything or collect analytics.
 
-Use **Eco** for low-motion demos or **Audio only** when you don’t need video. Keep the source window visible for reliable video. Actual resolution and frame rate depend on the source and device. Protected content and Chrome internal pages may be unavailable.
+Chrome stores your settings, a reference to the save folder and a summary of the last take, including its filename and markers. Click the folder name to change where recordings go. **Forget folder** under **File name & preferences** clears the reference and leaves the files alone.
 
 ## Development
 
-Load the repository root as an unpacked extension. No build step is required. Run `node --test` with Node 22.13+ to check recording, file naming and permission handling.
+Load the repository root as an unpacked extension. There’s no build step. Run `node --test` with Node 22.13 or newer.
 
 ## License
 
